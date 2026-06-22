@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday, Neha!</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Confetti Library -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</head>
+<body>
+    <!-- Background Animations -->
+    <div id="background-elements"></div>
+
+    <div class="container">
+        <!-- Header & Countdown -->
+        <header>
+            <h1>Happy Birthday, Neha! 🎉</h1>
+            <p class="subtitle">✨ June 29th — Your Special Day ✨</p>
+            
+            <div class="countdown-container">
+                <p class="countdown-label">✨ COUNTDOWN TO JUNE 29TH ✨</p>
+                <div id="countdown">
+                    <div class="time-box"><span id="days">00</span><small>Days</small></div>
+                    <div class="time-box"><span id="hours">00</span><small>Hours</small></div>
+                    <div class="time-box"><span id="mins">00</span><small>Mins</small></div>
+                    <div class="time-box"><span id="secs">00</span><small>Secs</small></div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Navigation Tabs -->
+        <nav class="tabs">
+            <button class="tab-btn active" data-target="home">🏠 Home</button>
+            <button class="tab-btn" data-target="cake">🎂 Cake</button>
+            <button class="tab-btn" data-target="gifts">🎁 Gifts</button>
+            <button class="tab-btn" data-target="message">💌 Message</button>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main>
+            <!-- HOME TAB -->
+            <section id="home" class="tab-content active">
+                <div class="card main-card">
+                    <h2>It's Your Day, Neha! 🥳</h2>
+                    <p>Wishing you the most magical birthday filled with joy, laughter, love, and all your favorite things. You deserve the absolute world! ✨💖</p>
+                </div>
+                <div class="grid-container">
+                    <div class="grid-item">🌟<br>One of a kind</div>
+                    <div class="grid-item">💖<br>Full of love</div>
+                    <div class="grid-item">😂<br>Hilariously fun</div>
+                    <div class="grid-item">🚀<br>Going places</div>
+                    <div class="grid-item">🦋<br>Free spirit</div>
+                    <div class="grid-item">✨<br>Pure magic</div>
+                </div>
+            </section>
+
+            <!-- CAKE TAB -->
+            <section id="cake" class="tab-content">
+                <p class="instructions">✨ CLICK EACH CANDLE TO BLOW IT OUT! ✨</p>
+                <div class="cake-container">
+                    <div class="candles" id="candles-container"></div>
+                    <div class="cake-tier top-tier"></div>
+                    <div class="cake-tier bottom-tier"></div>
+                </div>
+                <div id="cake-message" class="card hidden">
+                    <h3>All candles blown! 🎉</h3>
+                    <p>"May all your dreams and wishes come true, Neha! Wishing you a year full of love, laughter, and endless joy!"</p>
+                    <p><i>- With Love ✨</i></p>
+                </div>
+                <button id="relight-btn" class="hidden action-btn">↻ Relight Candles</button>
+            </section>
+
+            <!-- GIFTS TAB -->
+            <section id="gifts" class="tab-content">
+                <p class="instructions">🎁 CLICK A GIFT TO OPEN IT! 🎁</p>
+                
+                <div class="gifts-container">
+                    <div class="gift-box" id="gift-1" data-title="You're Amazing!" data-icon="🌸" data-text="Neha, your kindness and warmth light up every room you walk into. Never stop being you! 💖">
+                        <span class="icon">🎁</span><span class="text">Open!</span>
+                    </div>
+                    <div class="gift-box" id="gift-2" data-title="A Star!" data-icon="🌟" data-text="You shine brighter than any star in the sky. The world is a better place with you in it!">
+                        <span class="icon">🎁</span><span class="text">Open!</span>
+                    </div>
+                    <div class="gift-box" id="gift-3" data-title="Pure Magic!" data-icon="✨" data-text="Every moment with you feels like absolute magic. Keep spreading that joy everywhere you go!">
+                        <span class="icon">🎁</span><span class="text">Open!</span>
+                    </div>
+                    <div class="gift-box" id="gift-4" data-title="Free Spirit!" data-icon="🦋" data-text="May you soar freely, chasing every dream and dancing in every moment of joy life brings!">
+                        <span class="icon">🎁</span><span class="text">Open!</span>
+                    </div>
+                </div>
+
+                <div id="gift-message" class="card hidden">
+                    <h3 id="gift-title-display" class="gift-title-glow">
+                        <span id="gift-icon-display">🌸</span><br>Title
+                    </h3>
+                    <p id="gift-text-display"></p>
+                    <button id="close-gift-btn" class="action-btn">← Back to Gifts</button>
+                </div>
+            </section>
+
+            <!-- MESSAGE TAB -->
+            <section id="message" class="tab-content">
+                <!-- Initial Envelope View -->
+                <div id="envelope-view" class="envelope-container">
+                    <div class="envelope-icon">💌</div>
+                    <p>A heartfelt message awaits you...</p>
+                    <button id="open-message-btn" class="action-btn primary-btn">Open Message 💖</button>
+                </div>
+
+                <!-- Carousel View -->
+                <div id="carousel-view" class="hidden">
+                    <div class="card carousel-card">
+                        <div id="carousel-icon" class="carousel-icon">🌷</div>
+                        <h2 id="carousel-title">With All My Heart</h2>
+                        <p id="carousel-text">Happy Birthday, Neha! On this special day, I want you to know how incredibly special you are...</p>
+                    </div>
+                    <div class="carousel-controls">
+                        <button id="prev-btn" class="action-btn">← Prev</button>
+                        <span id="page-num">1 / 3</span>
+                        <button id="next-btn" class="action-btn">Next →</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
